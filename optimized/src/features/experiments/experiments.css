@@ -1,0 +1,59 @@
+@reference "../../app/styles.css";
+
+@layer components {
+  .experiments-grid { @apply grid items-start gap-5; }
+  .experiment-form, .experiment-panel { @apply min-w-0 p-5 sm:p-6; }
+  .experiment-heading { @apply mb-5 flex flex-wrap items-center gap-2.5 text-base font-semibold tracking-tight; }
+  .experiment-heading svg { @apply size-[19px] text-accent; }
+  .experiment-form small { @apply block text-[13px] text-rose-300; }
+  .experiment-form input { accent-color: #936dff; }
+  .experiment-form input[type=checkbox] { @apply size-3.5 shrink-0 cursor-pointer rounded p-0; }
+  .experiment-form input[aria-invalid=true] { @apply border-rose-400; }
+  .methods { @apply grid grid-cols-3 gap-2; }
+  .methods label {
+    @apply relative flex cursor-pointer flex-col items-start gap-1 rounded-lg border border-line bg-[#101119] p-3 text-[13px];
+  }
+  .methods svg { @apply mb-1 text-muted; }
+  .methods span { @apply text-xs font-normal text-muted; }
+  .methods label:has(:checked) { @apply border-violet-400/80 bg-violet-500/10 text-accent; }
+  .methods label:has(:checked) svg { @apply text-accent; }
+  .methods label:has(:checked)::after {
+    content: '';
+    @apply absolute top-3 right-3 size-3 rounded-full border-[3px] border-violet-400 bg-white;
+  }
+  .methods label:has(:focus-visible) { @apply outline-2 outline-offset-2 outline-accent; }
+  .stepper { @apply flex rounded-lg border border-line bg-[#101119]; }
+  .stepper button { @apply grid w-9 place-items-center text-muted enabled:hover:text-white; }
+  .stepper input { @apply w-12 rounded-none border-x border-y-0 border-line px-1 py-2 text-center; appearance: textfield; }
+  .stepper input::-webkit-inner-spin-button { appearance: none; }
+  .experiments-grid :is(.document-options, ol) { scrollbar-color: #525369 transparent; scrollbar-width: thin; }
+  .experiments-grid ol { padding-right: 6px; }
+  .document-options { @apply max-h-40 divide-y divide-line overflow-auto rounded-lg border border-line bg-[#101119]; }
+  .document-options label { @apply flex min-h-10 cursor-pointer items-center gap-2.5 px-3 py-2 text-[13px] font-normal hover:bg-white/5; }
+  .result-empty { @apply flex min-h-64 flex-col items-center justify-center text-center; }
+  .result-empty svg { @apply mb-5 size-16 rounded-full bg-violet-500/10 p-4 text-accent; }
+  .result-empty h3 { @apply text-base font-medium; }
+  .result-empty p { @apply mt-2 max-w-[290px] text-[13px] leading-relaxed text-muted; }
+  .metrics { @apply mt-5 mb-2 grid grid-cols-3 gap-2; }
+  .metrics div { @apply rounded-lg border border-line bg-[#101119] p-3; }
+  .metrics dt { @apply text-xs text-muted; }
+  .metrics dd { @apply mt-1 text-xl font-semibold tracking-tight tabular-nums; }
+  .metrics div:first-child dd { @apply text-accent; }
+  .metrics div:nth-child(2) dd { @apply text-teal-300; }
+  .metrics div:last-child dd { @apply text-blue-300; }
+}
+
+@media (min-width: 71rem) {
+  .experiments-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 30rem) {
+  .experiment-form, .experiment-panel { padding: 16px; }
+  .methods { grid-template-columns: 1fr; }
+  .methods label { flex-direction: row; align-items: center; gap: 8px; padding: 10px; flex-wrap: wrap; }
+  .methods svg { margin-bottom: 0; }
+  .methods span { margin-right: 20px; }
+  .metrics { gap: 4px; }
+  .metrics div { padding: 8px 4px; }
+  .metrics dt { font-size: 11px; }
+  .metrics dd { font-size: 15px; }
+}

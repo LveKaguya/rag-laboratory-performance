@@ -1,0 +1,8 @@
+build,capture,action,render_ms,table_rendered,table_inclusive_ms,type_badge_renders
+baseline,1,open,325,True,314,3000
+baseline,1,close,259,True,253,3000
+baseline,2,open,346,True,338,3000
+memoization,1,open,7,False,,0
+memoization,1,close,2,False,,0
+virtualization,1,open,10,False,,0
+virtualization,1,close,3,False,,0
