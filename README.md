@@ -84,6 +84,3 @@ The 2,764 documentation passages, 196 release notes and 40 troubleshooting entri
 
 Redux and the mock services keep changes in memory until reload. Ranking, scores, relevance labels and reported retrieval latency are simulated. The browser measurements describe one local environment. Extremely rapid Tab input can outrun virtual row mounting. Paced keyboard checks passed.
 
-## Academic disclosure
-
-ChatGPT and Codex assisted with requirements analysis, architecture planning, code generation, debugging, testing, diagrams, documentation, verification and report drafting. The student is responsible for reviewing the work, its originality and accuracy, and explaining the implementation independently.
